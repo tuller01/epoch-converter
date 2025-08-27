@@ -1,12 +1,61 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hello World</title>
-  </head>
+<html>
+<head>
+    <title>Epoch to Human-Readable Time</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: url('https://images.unsplash.com/photo-1623039415428-3f4300947d13?q=80&w=1974&auto=format&fit=crop'); /* many little sand watches */
+            background-size: cover;
+            background-position: center;
+            margin: 0;
+        }
+        .converter-container {
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="converter-container">
+        <h1>Epoch to Human-Readable Time Converter</h1>
+        <form id="epoch-form">
+            <label for="epoch">Enter Epoch Time:</label>
+            <input type="text" id="epoch" name="epoch" required>
+            <button type="submit">Convert</button>
+        </form>
+        <p id="result"></p>
+    </div>
 
-  <body>
-    <h1>Hello World</h1>
-  </body>
+    <script>
+        document.getElementById("epoch-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+            const epoch = document.getElementById("epoch").value;
+            fetch("/convert", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ epoch: epoch })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    document.getElementById("result").innerText = "Error: " + data.error;
+                } else {
+                    document.getElementById("result").innerText = "Human-Readable Time: " + data.human_readable_time;
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+            });
+        });
+    </script>
+</body>
 </html>
